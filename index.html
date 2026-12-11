@@ -49,6 +49,7 @@ header{position:fixed;top:0;width:100%;z-index:100;padding:12px 0;background:var
 .theme-btn{width:40px;height:40px;border:2px solid var(--accent);border-radius:50%;background:var(--surface);color:var(--accent);cursor:pointer;font-size:16px;transition:.3s;box-shadow:var(--glow);display:grid;place-items:center;}
 .theme-btn:hover{transform:rotate(20deg) scale(1.1); background:var(--accent); color:#fff;}
 
+/* Спартанец на фоне Hero */
 .hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:120px 0 80px; background: var(--hero-overlay), url('hero.jfif') center/cover fixed no-repeat;}
 .hero:before{content:"";position:absolute;width:500px;height:500px;background:var(--accent);opacity:.12;filter:blur(100px);border-radius:50%;top:10%;right:-100px;animation:float 7s ease-in-out infinite}
 .hero-content{max-width:800px;position:relative;z-index:2}
@@ -56,7 +57,7 @@ header{position:fixed;top:0;width:100%;z-index:100;padding:12px 0;background:var
 .badge{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--border);background:var(--card);border-radius:999px;color:var(--muted);font-size:14px;margin-bottom:24px;animation:fadeUp .7s both}.badge:before{content:"";width:8px;height:8px;background:#22c55e;border-radius:50%;box-shadow:0 0 12px #22c55e}
 h1{font-size:clamp(52px,9vw,100px);line-height:.95;letter-spacing:-5px;margin-bottom:24px;animation:fadeUp .8s .1s both}.gradient-text{background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .hero-subtitle{font-size:clamp(20px,3vw,30px);font-weight:600;margin-bottom:18px;animation:fadeUp .8s .2s both}.hero-description{color:var(--muted);font-size:18px;max-width:650px;margin-bottom:34px;animation:fadeUp .8s .3s both}
-.buttons{display:flex;gap:12px;flex-wrap:wrap;animation:fadeUp .8s .4s both}.btn{padding:14px 22px;border-radius:12px;border:1px solid var(--border);font-weight:600;cursor:pointer;transition:.25s;display:inline-block}.btn-primary{background:var(--accent);color:#fff;border-color:transparent;box-shadow:var(--glow)}.btn-secondary{background:var(--card)}.btn:hover{transform:translateY(-3px)}
+.buttons{display:flex;gap:12px;flex-wrap:wrap;animation:fadeUp .8s .4s both}.btn{padding:14px 22px;border-radius:12px;border:1px solid var(--border);font-weight:600;cursor:pointer;transition:.25s;display:inline-block;background:transparent;color:var(--text)}.btn-primary{background:var(--accent);color:#fff;border-color:transparent;box-shadow:var(--glow)}.btn-secondary{background:var(--card)}.btn:hover{transform:translateY(-3px)}
 
 section{padding:100px 0}
 .reveal{opacity:0;transform:translateY(40px);transition:all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)}
@@ -77,7 +78,7 @@ section{padding:100px 0}
 }
 
 .about-card:hover, .card:hover, .project:hover, .contact-link:hover {
-  transform:translateY(-10px);
+  transform:translateY(-8px);
   border-color:var(--hover-border);
   box-shadow:var(--hover-glow);
 }
@@ -109,12 +110,114 @@ section{padding:100px 0}
 .term-cursor{display:inline-block;width:8px;height:16px;background:var(--progress);vertical-align:middle;animation:blink 1s step-end infinite;margin-left:4px;}
 @keyframes blink{50%{opacity:0}}
 
-/* Стили для проектов */
-.projects-container { display: flex; flex-direction: column; gap: 24px; }
-.project{background:linear-gradient(135deg,var(--card),rgba(29, 78, 216, .05));padding:38px;display:flex;justify-content:space-between;align-items:center;gap:30px;}
-.project h3{font-size:28px;margin-bottom:8px}
-.project-number{font-size:60px;font-weight:800;color:var(--hover-border);opacity:.2;transition:0.4s}
-.project:hover .project-number{opacity:0.8; transform:scale(1.1)}
+/* Фильтры и сетка проектов */
+.filter-bar {display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 24px;}
+.filter-btn {
+  padding:8px 16px;border-radius:999px;border:1px solid var(--border);
+  background:var(--card);color:var(--muted);font-size:14px;font-weight:600;
+  cursor:pointer;transition:.25s;
+}
+.filter-btn:hover {border-color:var(--hover-border);color:var(--text);}
+.filter-btn.active {background:var(--accent);color:#fff;border-color:transparent;box-shadow:var(--glow);}
+
+.projects-container { display: flex; flex-direction: column; gap: 22px; }
+.project{
+  background:linear-gradient(135deg,var(--card),rgba(29, 78, 216, .04));
+  padding:28px 32px;display:grid;grid-template-columns:250px 1fr auto;
+  align-items:center;gap:26px;
+}
+.project-media-wrap {
+  position:relative;width:100%;height:150px;border-radius:14px;overflow:hidden;
+  border:1px solid var(--border);background:#0f172a;cursor:pointer;
+}
+.project-thumb {
+  width:100%;height:100%;object-fit:cover;transition:transform 0.4s ease;display:block;
+}
+.project-media-wrap:hover .project-thumb {transform:scale(1.06);}
+.media-badges {
+  position:absolute;bottom:8px;left:8px;right:8px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;
+}
+.media-badge {
+  background:rgba(15, 23, 42, 0.85);color:#fff;font-size:11px;font-weight:700;
+  padding:4px 8px;border-radius:6px;backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,0.15);
+}
+.media-badge.video-tag {background:var(--accent);border-color:transparent;}
+
+.project h3{font-size:24px;margin-bottom:8px}
+.project-tags {display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;}
+.project-tag {
+  font-size:12px;font-weight:700;padding:4px 10px;border-radius:8px;
+  background:var(--bg);border:1px solid var(--border);color:var(--text);
+}
+.project-custom {font-size:14px;color:var(--muted);margin-top:6px;}
+.project-custom strong {color:var(--text);}
+.project-actions {display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
+.mini-btn {
+  padding:8px 14px;border-radius:10px;border:1px solid var(--border);
+  background:var(--bg);color:var(--text);font-size:13px;font-weight:600;
+  cursor:pointer;transition:.25s;display:inline-flex;align-items:center;gap:6px;
+}
+.mini-btn:hover {border-color:var(--hover-border);color:var(--hover-border);}
+.mini-btn.primary {background:var(--accent);color:#fff;border-color:transparent;}
+.mini-btn.primary:hover {opacity:0.9;color:#fff;}
+.project-number{font-size:56px;font-weight:800;color:var(--hover-border);opacity:.22;transition:0.4s;line-height:1;}
+.project:hover .project-number{opacity:0.85; transform:scale(1.08)}
+
+/* Интерактивный Developer Terminal (CHALLENGE) */
+.dev-console {margin-top:34px;background:#0b0f17;color:#e5e7eb;border:1px solid var(--border);border-radius:20px;padding:22px;box-shadow:var(--shadow);}
+.dev-console-top {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;font-family:monospace;font-size:13px;color:#9ca3af;flex-wrap:wrap;}
+.dev-console-top strong {color:#34d399;}
+.dev-console-log {max-height:200px;overflow-y:auto;font-family:monospace;font-size:14px;line-height:1.65;display:flex;flex-direction:column;gap:4px;margin-bottom:12px;}
+.dev-console-form {display:flex;gap:10px;align-items:center;font-family:monospace;}
+.dev-console-form input {flex:1;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);border-radius:10px;padding:10px 12px;color:#fff;font-family:inherit;font-size:14px;outline:none;}
+.dev-console-form input:focus {border-color:var(--hover-border);}
+
+/* Модалка деталей проекта + Галерея и Видео (PRO) */
+.detail-modal {
+  display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:100001;
+  align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px);
+}
+.detail-modal.active {display:flex;}
+.detail-box {
+  position:relative;max-width:860px;width:100%;max-height:92vh;overflow-y:auto;
+  background:var(--card);color:var(--text);
+  border:1px solid var(--hover-border);border-radius:24px;padding:28px;box-shadow:var(--hover-glow);
+}
+.detail-box h3 {font-size:26px;margin-bottom:10px;padding-right:36px;}
+.detail-box p {color:var(--muted);margin-bottom:12px;}
+.detail-box strong {color:var(--text);}
+.detail-close {
+  position:absolute;top:18px;right:22px;background:none;border:none;color:var(--text);
+  font-size:32px;cursor:pointer;line-height:1;transition:.2s;
+}
+.detail-close:hover {color:var(--hover-border);transform:scale(1.15);}
+
+/* Медиа-плеер и галерея внутри модального окна */
+.gallery-stage {
+  position:relative;width:100%;background:#090d16;border-radius:16px;overflow:hidden;
+  border:1px solid var(--border);margin:16px 0 12px;display:flex;align-items:center;justify-content:center;
+  min-height:260px;max-height:460px;
+}
+.gallery-stage img, .gallery-stage video {
+  max-width:100%;max-height:460px;width:auto;height:auto;display:block;border-radius:8px;
+}
+.gallery-caption {
+  font-size:13px;color:var(--muted);text-align:center;margin-bottom:12px;font-style:italic;
+}
+.gallery-thumbs {
+  display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;margin-bottom:16px;
+}
+.g-thumb {
+  position:relative;flex:0 0 110px;height:66px;border-radius:10px;overflow:hidden;
+  border:2px solid transparent;cursor:pointer;background:#0f172a;opacity:0.65;transition:.2s;
+}
+.g-thumb:hover {opacity:0.95;}
+.g-thumb.active {border-color:var(--hover-border);opacity:1;box-shadow:0 0 12px rgba(250,204,21,0.4);}
+.g-thumb img {width:100%;height:100%;object-fit:cover;}
+.g-thumb-video-icon {
+  position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,0.45);
+  color:#fff;font-size:20px;font-weight:bold;
+}
 
 .contact-box{margin-top:45px;padding:45px;border-radius:28px;background:var(--card);border:1px solid var(--border);text-align:center;box-shadow:var(--shadow)}
 .contact-box p{max-width:600px;margin:0 auto 35px; color:var(--muted)}
@@ -131,7 +234,7 @@ section{padding:100px 0}
 
 footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted);text-align:center;font-size:14px}
 
-/* СТИЛИ ДЛЯ ВСПЛЫВАЮЩЕГО ВИДЕО (АДАПТИРОВАНО ДЛЯ МОБИЛОК) */
+/* СТИЛИ ДЛЯ ВСПЛЫВАЮЩЕГО ВИДЕО ПАСХАЛКИ */
 .video-modal {
   display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
   background: rgba(0, 0, 0, 0.95); z-index: 100000; align-items: center; justify-content: center;
@@ -139,13 +242,12 @@ footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted);text
 }
 .video-modal.active { display: flex; opacity: 1; }
 .video-modal video { 
-  max-width: 95%; max-height: 85%; border-radius: 12px; 
+  max-width: 90%; max-height: 85%; border-radius: 12px; 
   box-shadow: 0 20px 60px rgba(184, 115, 51, 0.4); outline: none; border: 2px solid var(--hover-border);
-  background: #000; /* Черный фон пока грузится */
 }
 .close-video {
   position: absolute; top: 30px; right: 40px; background: transparent; border: none;
-  color: white; font-size: 40px; cursor: pointer; transition: 0.3s; line-height: 1; z-index: 100001;
+  color: white; font-size: 40px; cursor: pointer; transition: 0.3s; line-height: 1;
 }
 .close-video:hover { color: var(--hover-border); transform: scale(1.2) rotate(90deg); }
 
@@ -154,9 +256,10 @@ footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted);text
   :root{--hero-overlay:linear-gradient(180deg, rgba(246,244,237, 0.95) 0%, rgba(246,244,237, 0.85) 55%, rgba(246,244,237, 0.2) 100%);}
   body.dark{--hero-overlay:linear-gradient(180deg, rgba(9,0,0, 0.98) 0%, rgba(9,0,0, 0.85) 55%, rgba(9,0,0, 0.2) 100%);}
   header{padding:14px 0}.hero{padding-top:120px}h1{letter-spacing:-3px;font-size:clamp(48px,15vw,75px)}.hero-description{font-size:16px}
-  section{padding:75px 0}.about-grid,.cards{grid-template-columns:1fr}.project{flex-direction:column;align-items:flex-start;padding:28px}.project-number{display:none}.contact-box{padding:30px 20px}
+  section{padding:75px 0}.about-grid,.cards{grid-template-columns:1fr}.project{grid-template-columns:1fr;align-items:flex-start;padding:24px}.project-media-wrap{height:190px}.project-number{display:none}.contact-box{padding:30px 20px}
   .contact-link{width:100%; justify-content:flex-start}
   .close-video { top: 15px; right: 20px; font-size: 35px; }
+  .detail-box { padding: 20px; }
 }
 </style>
 </head>
@@ -197,7 +300,6 @@ footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted);text
   </div></div>
 </section>
 
-<!-- Бегущая строка -->
 <div class="marquee reveal">
   <div class="marquee-content">
     <span>Python <i>✦</i> OpenAI API <i>✦</i> LangChain <i>✦</i> Telegram Bots <i>✦</i> Business Automation <i>✦</i> </span>
@@ -258,27 +360,24 @@ footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted);text
 <section id="projects">
   <div class="container reveal">
     <div class="section-label" data-i18n="sec3_lbl">03 / Мои проекты</div>
-    <h2 class="section-title" data-i18n="sec3_title">Первые шаги</h2>
-    <p class="section-text" data-i18n="sec3_text">Здесь будут появляться мои проекты, эксперименты и коммерческие решения.</p>
-    
-    <div class="projects-container">
-      <!-- ПРОЕКТ 1 -->
-      <div class="project glow-card">
-        <div>
-          <h3 data-i18n="proj1_t">Мой первый (Этот) сайт</h3>
-          <p data-i18n="proj1_d">Персональный сайт, созданный для изучения веб-разработки и AI-инструментов.</p>
-        </div>
-        <div class="project-number">01</div>
-      </div>
+    <h2 class="section-title" data-i18n="sec3_title">Портфолио 2.0</h2>
+    <p class="section-text" data-i18n="sec3_text">Пять практических работ семестра и коммерческий проект — с фильтрацией по стеку, галереей скриншотов, видео-демо и интерактивным терминалом.</p>
 
-      <!-- ПРОЕКТ 2 (Кликабельный) -->
-      <a href="https://bit.ly/perebyomsyagoods" target="_blank" class="project glow-card" style="text-decoration: none; color: inherit; display: flex;">
-        <div>
-          <h3><span data-i18n="proj2_t">База знаний Perebyomsya</span> ↗</h3>
-          <p data-i18n="proj2_d">Инструкции по установке софта для клиентов магазина. Адаптивный дизайн, вкладки для ОС и кастомные UI-компоненты.</p>
-        </div>
-        <div class="project-number">02</div>
-      </a>
+    <div class="filter-bar" id="filterBar"></div>
+    <div class="projects-container" id="projectsList"></div>
+
+    <!-- CHALLENGE: Developer Terminal -->
+    <div class="dev-console" id="devConsole">
+      <div class="dev-console-top">
+        <strong>CHALLENGE // DEVELOPER TERMINAL</strong>
+        <span>Команды: <code>help</code> · <code>about</code> · <code>skills</code> · <code>projects</code> · <code>open 1..6</code> · <code>theme</code> · <code>clear</code></span>
+      </div>
+      <div class="dev-console-log" id="devConsoleLog"></div>
+      <form class="dev-console-form" id="devConsoleForm">
+        <span>$</span>
+        <input type="text" id="devConsoleInput" placeholder="Введи команду, например: projects или open 4" autocomplete="off">
+        <button type="submit" class="mini-btn">Выполнить</button>
+      </form>
     </div>
   </div>
 </section>
@@ -310,11 +409,31 @@ footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted);text
 </main>
 <footer data-i18n="footer"><div class="container">© 2026 Артём Курилов · AI & Automation</div></footer>
 
+<!-- Модальное окно деталей проекта с галереей и видео (PRO) -->
+<div class="detail-modal" id="detailModal">
+  <div class="detail-box">
+    <button type="button" class="detail-close" id="closeDetailBtn">&times;</button>
+    <h3 id="detailTitle"></h3>
+
+    <!-- Галерея скриншотов и видео -->
+    <div id="detailGalleryWrap">
+      <div class="gallery-stage" id="galleryStage"></div>
+      <div class="gallery-caption" id="galleryCaption"></div>
+      <div class="gallery-thumbs" id="galleryThumbs"></div>
+    </div>
+
+    <p id="detailDesc"></p>
+    <p><strong>Технологии:</strong> <span id="detailTags"></span></p>
+    <p><strong>Чему научился:</strong> <span id="detailLearned"></span></p>
+    <p><strong>Что сделал сам:</strong> <span id="detailCustom"></span></p>
+    <div class="project-actions" id="detailLinks"></div>
+  </div>
+</div>
+
 <!-- Модальное окно для пасхалки -->
 <div class="video-modal" id="videoModal">
   <button class="close-video" id="closeVideoBtn">&times;</button>
-  <!-- АТРИБУТЫ ДЛЯ МОБИЛЬНЫХ УСТРОЙСТВ ДОБАВЛЕНЫ СЮДА -->
-  <video id="easterVideo" src="fight.mp4" controls playsinline webkit-playsinline preload="auto"></video>
+  <video id="easterVideo" src="fight.mp4" controls preload="none"></video>
 </div>
 
 <script>
@@ -345,10 +464,8 @@ const translations = {
     skill1_t: "Сайты", skill1_d: "Современные сайты, лендинги и веб-инструменты для людей, проектов и бизнеса.",
     skill2_t: "Telegram-боты", skill2_d: "Боты для автоматизации общения, продаж, обработки заявок и различных бизнес-процессов.",
     skill3_t: "AI-приложения", skill3_d: "AI-инструменты, которые решают конкретные задачи и могут превращаться в готовые коммерческие решения.",
-    sec3_lbl: "03 / Мои проекты", sec3_title: "Первые шаги",
-    sec3_text: "Здесь будут появляться мои проекты, эксперименты и коммерческие решения.",
-    proj1_t: "Мой первый (Этот) сайт", proj1_d: "Персональный сайт, созданный для изучения веб-разработки и AI-инструментов.",
-    proj2_t: "База знаний Perebyomsya", proj2_d: "Инструкции по установке софта для клиентов магазина. Адаптивный дизайн, вкладки для ОС и кастомные UI-компоненты.",
+    sec3_lbl: "03 / Мои проекты", sec3_title: "Портфолио 2.0",
+    sec3_text: "Пять практических работ семестра и коммерческий проект — с фильтрацией по стеку, галереей скриншотов, видео-демо и интерактивным терминалом.",
     sec4_lbl: "04 / Контакты", sec4_title: "Давай создавать<br>что-то полезное.",
     sec4_text: "Свяжитесь со мной через Telegram, GitHub или почту для обсуждения идей и проектов.",
     mail_lbl: "Почта", footer: "<div class='container'>© 2026 Артём Курилов · AI & Automation</div>",
@@ -370,16 +487,319 @@ const translations = {
     skill1_t: "Websites", skill1_d: "Modern websites, landing pages, and web tools for people, projects, and businesses.",
     skill2_t: "Telegram Bots", skill2_d: "Bots for automating communication, sales, lead processing, and various business operations.",
     skill3_t: "AI Apps", skill3_d: "AI tools that solve specific problems and can evolve into commercial products.",
-    sec3_lbl: "03 / My Projects", sec3_title: "First Steps",
-    sec3_text: "My projects, experiments, and commercial solutions will appear here.",
-    proj1_t: "My First (This) Website", proj1_d: "A personal website created to learn web development and AI tools.",
-    proj2_t: "Perebyomsya Knowledge Base", proj2_d: "Software installation guides for store clients. Adaptive design, OS tabs, and custom UI components.",
+    sec3_lbl: "03 / My Projects", sec3_title: "Portfolio 2.0",
+    sec3_text: "Five semester projects plus a store knowledge base — with stack filtering, screenshot gallery, video demos, and an interactive terminal.",
     sec4_lbl: "04 / Contact", sec4_title: "Let's build<br>something useful.",
     sec4_text: "Feel free to reach out via Telegram, GitHub, or email to discuss ideas and projects.",
     mail_lbl: "Email", footer: "<div class='container'>© 2026 Artem Kurilov · AI & Automation</div>",
     term: "> Initializing AI agent...\n> Analyzing processes...\n> <span class='cmd'>Automation launched! 🚀</span>"
   }
 };
+
+// 5 РАБОТ ИЗ ТЗ + БАЗА ЗНАНИЙ (все скриншоты и видео подключены)
+const PORTFOLIO_ITEMS = [
+  {
+    num: "01",
+    title: "Мой первый сайт (база портфолио)",
+    img: "2026-11-20_17-27-40.png",
+    media: [
+      { type: "image", src: "2026-11-20_17-27-40.png", caption: "Секция «Обо мне» и стилизованный терминал первой версии сайта" }
+    ],
+    desc: "Исходный персональный сайт, созданный в начале семестра для практики разметки, стилей и генерации кода с ИИ. Позже стал основой для итогового портфолио со светлой/тёмной темой, спартанским Hero-фоном и переключением языка.",
+    tags: ["HTML", "CSS", "JavaScript", "AI Coding"],
+    learned: "Базовая структура HTML/CSS, адаптивность, работа с анимациями и промптами.",
+    custom: "Объединил все 5 работ, добавил фильтрацию по стеку, галерею медиа в модальном окне и интерактивный терминал.",
+    codeUrl: "#",
+    demoUrl: "#"
+  },
+  {
+    num: "02",
+    title: "Браузерная игра (счёт, уровни, комбо)",
+    img: "image_004b61.png",
+    media: [
+      { type: "image", src: "image_004b61.png", caption: "Игровой экран со счётом, уровнями, комбо и рекордами" }
+    ],
+    desc: "Аркадная браузерная игра с подсчётом очков, ростом уровней, множителем комбо, жизнями, опасностями и экраном завершения раунда с рекордом. Позволяет сразу сыграть и перезапустить сессию в один клик.",
+    tags: ["JavaScript", "HTML", "CSS"],
+    learned: "Игровой цикл, обработка событий, счётчики очков/уровней/жизней и логика рестарта.",
+    custom: "Настроил систему уровней и рекордов, оформил экран Game Over и кнопку быстрого перезапуска.",
+    codeUrl: "#",
+    demoUrl: "#"
+  },
+  {
+    num: "03",
+    title: "QuestLife RPG — трекер привычек",
+    img: "Снимок экрана 2026-12-11 174720_2.png",
+    media: [
+      { type: "image", src: "Снимок экрана 2026-12-11 174720_2.png", caption: "Интерфейс QuestLife RPG: уровень, XP, симуляция +1 день и фильтры привычек" }
+    ],
+    desc: "Игровой трекер привычек с прокачкой уровня и XP, симуляцией перемотки дней и фильтрами задач («Все», «Активные», «Выполненные»). Помогает отслеживать прогресс привычек в наглядном RPG-формате.",
+    tags: ["JavaScript", "localStorage", "JSON"],
+    learned: "Работа с состоянием интерфейса, фильтрацией списков, сохранением данных и симуляцией дней.",
+    custom: "Собрал RPG-механику уровней/XP, счётчик выполнения в процентах и фильтры привычек.",
+    codeUrl: "#",
+    demoUrl: "#"
+  },
+  {
+    num: "04",
+    title: "Smart Tracker — Web App + Telegram-бот",
+    img: "01-web-dashboard.jpg",
+    media: [
+      { type: "video", src: "demo-video.mp4", poster: "01-web-dashboard.jpg", caption: "Видео-демо: синхронизация Web-дашборда и Telegram-бота в реальном времени" },
+      { type: "image", src: "01-web-dashboard.jpg", caption: "Web-дашборд на Google Apps Script: прогресс дня, XP, уровень и добавление задач" },
+      { type: "image", src: "02-web-list.jpg", caption: "Список задач на сегодня, график активности за 7 дней и «Колесо баланса»" },
+      { type: "image", src: "03-telegram-list.jpg", caption: "Telegram-бот: список привычек на день с интерактивными inline-кнопками" },
+      { type: "image", src: "04-telegram-stats.jpg", caption: "Статистика за 7 дней, прогресс по категориям и AI-рефлексия в Telegram" }
+    ],
+    desc: "Единая система трекинга привычек и задач с веб-приложением на Google Apps Script и Telegram-ботом, работающими поверх общей Google Таблицы. Включает систему XP, серий, колесо баланса и AI-анализ недели.",
+    tags: ["Apps Script", "HTML", "Telegram", "Google Sheets"],
+    learned: "Связка Telegram Bot API и веб-приложения с единой базой данных, расчёт статистики и геймификация.",
+    custom: "Реализовал синхронизацию Web и Telegram-бота, колесо баланса по сферам и записал полное видео-демо.",
+    codeUrl: "#",
+    demoUrl: "#"
+  },
+  {
+    num: "05",
+    title: "MovieMatch — подбор фильмов по настроению",
+    img: "photo_2026-12-11_17-19-14.jpg",
+    media: [
+      { type: "video", src: "Screen Recording 2026-12-11 at 0.53.49 PM.mp4", poster: "photo_2026-12-11_17-19-14.jpg", caption: "Видео-демо: подбор фильмов по настроению, компании и кнопка «Удиви меня»" },
+      { type: "image", src: "photo_2026-12-11_17-19-14.jpg", caption: "Интерфейс MovieMatch с боковыми фильтрами и карточками фильмов из API" }
+    ],
+    desc: "Веб-приложение на Python для подбора фильмов через внешний API. Подбирает ленты по настроению, компании (один, вдвоём, с семьёй, с друзьями), минимальному рейтингу, году выпуска, а также умеет выбирать случайный фильм и сохранять избранное.",
+    tags: ["Python", "API", "Streamlit"],
+    learned: "Работа с внешним кино-API, фильтрация запросов, управление состоянием избранного и визуализация карточек.",
+    custom: "Собрал логику подбора под сценарии просмотра, добавил режим «Удиви меня» и записал демонстрацию.",
+    codeUrl: "#",
+    demoUrl: "#"
+  },
+  {
+    num: "06",
+    title: "База знаний Perebyomsya ↗",
+    img: "hero.jfif",
+    media: [
+      { type: "image", src: "hero.jfif", caption: "Визуальная айдентика проекта Perebyomsya" }
+    ],
+    desc: "Инструкции по установке софта для клиентов магазина на Playerok. Адаптивный дизайн, вкладки для ОС и кастомные UI-компоненты.",
+    tags: ["HTML", "CSS", "JavaScript"],
+    learned: "Практическая упаковка пользовательских инструкций и интерфейса под реальных покупателей.",
+    custom: "Сделал структуру вкладок под разные ОС и выложил рабочую базу знаний.",
+    codeUrl: "https://bit.ly/perebyomsyagoods",
+    demoUrl: "https://bit.ly/perebyomsyagoods"
+  }
+];
+
+// РЕНДЕР ФИЛЬТРОВ И КАРТОЧЕК (PRO)
+const filterBar = document.getElementById("filterBar");
+const projectsList = document.getElementById("projectsList");
+const allTags = ["Все", ...new Set(PORTFOLIO_ITEMS.flatMap(item => item.tags))];
+let selectedFilter = localStorage.getItem("pf_filter") || "Все";
+if (!allTags.includes(selectedFilter)) selectedFilter = "Все";
+
+function attachGlow(el) {
+  el.addEventListener("mousemove", e => {
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+    el.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+  });
+}
+
+function renderFilters() {
+  filterBar.innerHTML = "";
+  allTags.forEach(tag => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "filter-btn" + (tag === selectedFilter ? " active" : "");
+    btn.textContent = tag;
+    btn.addEventListener("click", () => {
+      selectedFilter = tag;
+      localStorage.setItem("pf_filter", tag);
+      renderFilters();
+      renderProjects();
+    });
+    filterBar.appendChild(btn);
+  });
+}
+
+// Управление галереей и видео внутри модального окна проекта
+const galleryStage = document.getElementById("galleryStage");
+const galleryCaption = document.getElementById("galleryCaption");
+const galleryThumbs = document.getElementById("galleryThumbs");
+
+function stopGalleryVideos() {
+  galleryStage.querySelectorAll("video").forEach(v => {
+    v.pause();
+    v.currentTime = 0;
+  });
+}
+
+function renderGallerySlide(mediaList, index) {
+  stopGalleryVideos();
+  const current = mediaList[index];
+  if (!current) return;
+
+  if (current.type === "video") {
+    galleryStage.innerHTML = `<video src="${current.src}" poster="${current.poster || ''}" controls autoplay playsinline></video>`;
+  } else {
+    galleryStage.innerHTML = `<img src="${current.src}" alt="${current.caption || ''}" onerror="this.onerror=null; this.outerHTML='<div style=\'padding:24px;text-align:center;color:#94a3b8;font-family:monospace;font-size:13px;\'>Не удалось загрузить файл: <span style=\'color:#fff;\'>${current.src}</span><br><br>Проверь, что файл лежит рядом с index.html и имя совпадает точно.</div>';">`;
+  }
+  galleryCaption.textContent = current.caption || "";
+
+  galleryThumbs.querySelectorAll(".g-thumb").forEach((el, i) => {
+    el.classList.toggle("active", i === index);
+  });
+}
+
+function openProjectModal(item, startIndex = 0) {
+  document.getElementById("detailTitle").textContent = `${item.num} · ${item.title}`;
+  document.getElementById("detailDesc").textContent = item.desc;
+  document.getElementById("detailTags").textContent = item.tags.join(", ");
+  document.getElementById("detailLearned").textContent = item.learned;
+  document.getElementById("detailCustom").textContent = item.custom;
+  document.getElementById("detailLinks").innerHTML = `
+    <a class="mini-btn" href="${item.codeUrl}" target="_blank" rel="noopener">Код / Материалы ↗</a>
+    <a class="mini-btn" href="${item.demoUrl}" target="_blank" rel="noopener">Демо / Ссылка ↗</a>
+  `;
+
+  const mediaList = item.media && item.media.length ? item.media : [{ type: "image", src: item.img, caption: item.title }];
+  galleryThumbs.innerHTML = "";
+
+  if (mediaList.length > 1) {
+    galleryThumbs.style.display = "flex";
+    mediaList.forEach((m, idx) => {
+      const thumb = document.createElement("div");
+      thumb.className = "g-thumb" + (idx === startIndex ? " active" : "");
+      const thumbSrc = m.type === "video" ? (m.poster || item.img) : m.src;
+      thumb.innerHTML = `
+        <img src="${thumbSrc}" alt="Превью ${idx + 1}">
+        ${m.type === "video" ? '<div class="g-thumb-video-icon">▶</div>' : ''}
+      `;
+      thumb.addEventListener("click", () => renderGallerySlide(mediaList, idx));
+      galleryThumbs.appendChild(thumb);
+    });
+  } else {
+    galleryThumbs.style.display = "none";
+  }
+
+  renderGallerySlide(mediaList, startIndex);
+  document.getElementById("detailModal").classList.add("active");
+}
+
+function closeProjectModal() {
+  stopGalleryVideos();
+  document.getElementById("detailModal").classList.remove("active");
+}
+
+function renderProjects() {
+  const list = selectedFilter === "Все"
+    ? PORTFOLIO_ITEMS
+    : PORTFOLIO_ITEMS.filter(item => item.tags.includes(selectedFilter));
+
+  projectsList.innerHTML = "";
+  list.forEach(item => {
+    const mediaList = item.media || [];
+    const hasVideo = mediaList.some(m => m.type === "video");
+    const imgCount = mediaList.filter(m => m.type === "image").length;
+
+    const card = document.createElement("div");
+    card.className = "project glow-card";
+    card.innerHTML = `
+      <div class="project-media-wrap" data-preview="${item.num}" title="Нажмите, чтобы открыть скриншоты и видео">
+        <img class="project-thumb" src="${item.img}" alt="${item.title}" onerror="this.onerror=null; this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="media-fallback" style="display:none;width:100%;height:100%;align-items:center;justify-content:center;flex-direction:column;gap:6px;padding:12px;text-align:center;color:#94a3b8;font-size:12px;">
+          <span>Файл не найден в папке</span>
+          <code style="font-size:11px;color:#e2e8f0;word-break:break-all;">${item.img}</code>
+        </div>
+        <div class="media-badges">
+          ${imgCount > 1 ? `<span class="media-badge">📷 ${imgCount} скринов</span>` : `<span></span>`}
+          ${hasVideo ? `<span class="media-badge video-tag">▶ Видео-демо</span>` : ``}
+        </div>
+      </div>
+      <div>
+        <h3>${item.title}</h3>
+        <p>${item.desc}</p>
+        <div class="project-tags">${item.tags.map(t => `<span class="project-tag">${t}</span>`).join("")}</div>
+        <div class="project-custom"><strong>Свой вклад:</strong> ${item.custom}</div>
+        <div class="project-actions">
+          <button type="button" class="mini-btn ${hasVideo ? 'primary' : ''}" data-detail="${item.num}">
+            ${hasVideo ? '▶ Смотреть демо и скрины' : 'Подробнее и скрины'}
+          </button>
+          <a class="mini-btn" href="${item.demoUrl}" target="_blank" rel="noopener">Открыть ↗</a>
+        </div>
+      </div>
+      <div class="project-number">${item.num}</div>
+    `;
+    card.querySelector("[data-detail]").addEventListener("click", () => openProjectModal(item, 0));
+    card.querySelector("[data-preview]").addEventListener("click", () => openProjectModal(item, 0));
+    attachGlow(card);
+    projectsList.appendChild(card);
+  });
+}
+
+document.getElementById("closeDetailBtn").addEventListener("click", closeProjectModal);
+document.getElementById("detailModal").addEventListener("click", e => {
+  if (e.target.id === "detailModal") closeProjectModal();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && document.getElementById("detailModal").classList.contains("active")) {
+    closeProjectModal();
+  }
+});
+
+renderFilters();
+renderProjects();
+
+// CHALLENGE: ИНТЕРАКТИВНЫЙ DEVELOPER TERMINAL
+const devLog = document.getElementById("devConsoleLog");
+const devForm = document.getElementById("devConsoleForm");
+const devInput = document.getElementById("devConsoleInput");
+
+function logTerm(msg, isCmd = false) {
+  const row = document.createElement("div");
+  if (isCmd) {
+    row.innerHTML = `<span style="color:#34d399;">$ ${msg}</span>`;
+  } else {
+    row.textContent = msg;
+  }
+  devLog.appendChild(row);
+  devLog.scrollTop = devLog.scrollHeight;
+}
+
+logTerm("Portfolio 2.0 ready. Введи 'help' для списка команд.");
+
+devForm.addEventListener("submit", e => {
+  e.preventDefault();
+  const raw = devInput.value.trim();
+  devInput.value = "";
+  if (!raw) return;
+  logTerm(raw, true);
+
+  const cmd = raw.toLowerCase();
+  if (cmd === "help") {
+    logTerm("Доступные команды: about, skills, projects, open 1..6, theme, clear");
+  } else if (cmd === "about") {
+    logTerm("Артём Курилов — начинающий AI-разработчик. Собираю веб-инструменты, ботов, скрипты и автоматизацию.");
+  } else if (cmd === "skills") {
+    logTerm("Стек проектов: " + allTags.filter(t => t !== "Все").join(", "));
+  } else if (cmd === "projects") {
+    PORTFOLIO_ITEMS.forEach(p => logTerm(`[${p.num}] ${p.title} — ${p.tags.join(", ")}`));
+  } else if (cmd.startsWith("open ")) {
+    const idx = parseInt(cmd.replace("open ", "").trim(), 10) - 1;
+    if (PORTFOLIO_ITEMS[idx]) {
+      openProjectModal(PORTFOLIO_ITEMS[idx]);
+      logTerm("Открыта карточка #" + PORTFOLIO_ITEMS[idx].num);
+    } else {
+      logTerm("Укажи номер от 1 до " + PORTFOLIO_ITEMS.length + ", например: open 4");
+    }
+  } else if (cmd === "theme") {
+    document.getElementById("themeButton").click();
+    logTerm("Тема переключена.");
+  } else if (cmd === "clear") {
+    devLog.innerHTML = "";
+  } else {
+    logTerm("Неизвестная команда. Введи 'help'.");
+  }
+});
 
 // ФУНКЦИЯ ПРИМЕНЕНИЯ ЯЗЫКА
 function applyLanguage(lang) {
@@ -436,13 +856,7 @@ const revealObserver = new IntersectionObserver((entries) => {
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
 // ЭФФЕКТ СВЕЧЕНИЯ ДЛЯ КАРТОЧЕК
-document.querySelectorAll('.glow-card').forEach(card => {
-  card.addEventListener('mousemove', e => {
-    const rect = card.getBoundingClientRect();
-    card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-    card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-  });
-});
+document.querySelectorAll('.glow-card').forEach(card => attachGlow(card));
 
 // АНИМАЦИЯ ПЕЧАТИ В ТЕРМИНАЛЕ
 function typeWriter() {
@@ -469,7 +883,7 @@ if (typeWriterElement) {
   termObserver.observe(document.querySelector('.terminal'));
 }
 
-// ПАСХАЛКА С ЛОКАЛЬНЫМ ВИДЕО (ОБНОВЛЕННАЯ ЛОГИКА)
+// ПАСХАЛКА С ЛОКАЛЬНЫМ ВИДЕО
 const logoBtn = document.getElementById("logoBtn");
 const videoModal = document.getElementById("videoModal");
 const easterVideo = document.getElementById("easterVideo");
@@ -492,26 +906,17 @@ logoBtn.addEventListener("click", (e) => {
   
   if (logoClickCount === 5) {
     videoModal.classList.add("active");
-    
-    // Запускаем с защитой от ошибок (если браузер блокирует автоплей, видео всё равно откроется)
-    setTimeout(() => {
-      easterVideo.play().catch(error => {
-        console.log("Браузер заблокировал автовоспроизведение. Нужно нажать Play вручную.", error);
-      });
-    }, 100);
-    
+    easterVideo.play();
     logoClickCount = 0;
   }
 });
 
-// Закрытие видео
 closeVideoBtn.addEventListener("click", () => {
   videoModal.classList.remove("active");
   easterVideo.pause();
-  easterVideo.currentTime = 0; // Сбрасываем видео в начало
+  easterVideo.currentTime = 0;
 });
 
-// Закрытие видео при клике по фону
 videoModal.addEventListener("click", (e) => {
   if (e.target === videoModal) {
     videoModal.classList.remove("active");
